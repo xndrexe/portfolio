@@ -75,13 +75,43 @@ h2{font-size:44px;line-height:1.1;letter-spacing:-.02em;font-weight:600;margin:0
 .ct dd.gain{color:var(--ink)}
 .flow{margin:40px 0 0;padding:32px 0 0;border-top:1px solid var(--line)}
 .flow h4{font-size:14px;font-weight:500;color:var(--soft);text-transform:uppercase;letter-spacing:.06em;margin:0 0 16px}
-.flow ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:28px}
+.flow ol{list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:28px}
 .flow li{position:relative;display:flex;font-size:15px;line-height:1.35}
 .flow li span{flex:1;display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:10px 14px}
 .flow li+li:before{content:"→";color:var(--acc);position:absolute;left:-21px;top:50%;transform:translateY(-50%)}
 .flow .side{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 0;font-size:15px;color:var(--soft)}
 .flow .side span{border:1px dashed var(--ring);border-radius:999px;padding:6px 12px;color:var(--ink)}
-html:lang(en) #case-tracker{display:none}
+html[lang=en] .l-ru{display:none}
+html:not([lang=en]) .l-en{display:none}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:0 0 24px}
+.gl{font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);margin:0 0 10px;padding:0 0 8px;border-bottom:1px solid var(--line)}
+.grp{display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1}
+.tab{display:flex;flex-direction:column;gap:4px;min-height:116px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--surf);box-shadow:inset 0 1px 0 var(--hi);text-decoration:none;transition:border-color .15s,background .15s}
+.tab .n{font-size:13px;font-weight:600;color:var(--soft);font-variant-numeric:tabular-nums}
+.tab .tt{font-size:17px;font-weight:600;line-height:1.25}
+.tab .mk{margin-top:auto;padding-top:8px;font-size:13px;color:var(--soft)}
+.tab .mk:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;border:1.5px solid var(--soft);margin:0 7px 1px 0}
+.tab .mk.own:before{background:var(--soft)}
+.tab:hover{border-color:var(--ring)}
+.tab:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tab[aria-current=true],
+.cases:not(.js):not(:has(.ct:target)) [data-case=case-tracker],
+.cases:not(.js):has(#case-tracker:target) [data-case=case-tracker],
+.cases:not(.js):has(#case-reports:target) [data-case=case-reports],
+.cases:not(.js):has(#case-calls:target) [data-case=case-calls],
+.cases:not(.js):has(#case-leads:target) [data-case=case-leads]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--surf));box-shadow:inset 0 0 0 1px var(--acc)}
+.tab[aria-current=true] .n,
+.cases:not(.js):not(:has(.ct:target)) [data-case=case-tracker] .n,
+.cases:not(.js):has(#case-tracker:target) [data-case=case-tracker] .n,
+.cases:not(.js):has(#case-reports:target) [data-case=case-reports] .n,
+.cases:not(.js):has(#case-calls:target) [data-case=case-calls] .n,
+.cases:not(.js):has(#case-leads:target) [data-case=case-leads] .n{color:var(--acc)}
+.cases .ct{display:none}
+.cases.js .ct.on,
+.cases:not(.js):not(:has(.ct:target)) #case-tracker,
+.cases:not(.js) .ct:target{display:block}
+.flow .then{font-size:13px;color:var(--soft);text-transform:uppercase;letter-spacing:.06em;margin:20px 0 12px}
 .end{margin:128px 0 0;padding:96px 0 96px;border-top:1px solid var(--line)}
 .end h2{max-width:760px}
 .end .lead{margin-bottom:40px}
@@ -112,6 +142,12 @@ footer a{display:inline-block;padding:12px 0}
  .ct .txt{display:grid;grid-template-columns:1fr;gap:24px}
  .flow{margin-top:28px;padding-top:24px}
  .flow ol{display:flex;flex-direction:column;align-items:flex-start;gap:0}
+ .tabs{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;margin:0 -20px 20px;padding:0 20px 8px;scrollbar-width:none}
+ .tabs::-webkit-scrollbar{display:none}
+ .grp{flex:none}
+ .row{display:flex;gap:10px}
+ .tab{flex:none;width:148px;min-height:120px;padding:14px 14px;scroll-snap-align:start}
+ .tab .tt{font-size:16px}
  .flow li{flex-direction:column;align-items:flex-start}
  .flow li+li:before{content:"↓";position:static;transform:none;padding:4px 0 4px 16px}
  .end{margin-top:80px;padding:48px 0 56px}
@@ -160,22 +196,120 @@ footer a{display:inline-block;padding:12px 0}
  </div>
 </section>
 
-<section id="case-tracker">
- <h2>Кейс из работы в компании</h2>
- <p class="lead">Связка партнёрки и трекера, которую я построил и вёл.</p>
- <article class="ct">
+<section id="cases" class="cases">
+ <h2><span class="l-ru">Кейсы</span><span class="l-en">Cases</span></h2>
+ <p class="lead"><span class="l-ru">Две задачи из работы в компаниях и две — из моей системы ИИ-агентов. Нажмите на карточку, чтобы открыть кейс.</span><span class="l-en">Two projects from company jobs and two from my own AI agent system. Tap a card to open the case.</span></p>
+ <div class="tabs" role="navigation" aria-label="Кейсы">
+  <div class="grp"><p class="gl"><span class="l-ru">В компаниях</span><span class="l-en">At companies</span></p><div class="row">
+   <a class="tab" href="#case-tracker" data-case="case-tracker"><span class="n">01</span><span class="tt"><span class="l-ru">Трекер и партнёрка</span><span class="l-en">Tracker and affiliate network</span></span><span class="mk"><span class="l-ru">в компании</span><span class="l-en">at a company</span></span></a>
+   <a class="tab" href="#case-reports" data-case="case-reports"><span class="n">02</span><span class="tt"><span class="l-ru">Отчёты агентства</span><span class="l-en">Agency reports</span></span><span class="mk"><span class="l-ru">в компании</span><span class="l-en">at a company</span></span></a>
+  </div></div>
+  <div class="grp"><p class="gl"><span class="l-ru">Свои системы</span><span class="l-en">My own systems</span></p><div class="row">
+   <a class="tab" href="#case-calls" data-case="case-calls"><span class="n">03</span><span class="tt"><span class="l-ru">Секретарь созвонов</span><span class="l-en">Call secretary</span></span><span class="mk own"><span class="l-ru">своя система</span><span class="l-en">my own system</span></span></a>
+   <a class="tab" href="#case-leads" data-case="case-leads"><span class="n">04</span><span class="tt"><span class="l-ru">Отсев заявок</span><span class="l-en">Lead screening</span></span><span class="mk own"><span class="l-ru">своя система</span><span class="l-en">my own system</span></span></a>
+  </div></div>
+ </div>
+
+ <article class="ct" id="case-tracker">
   <div class="txt">
-   <div><span class="tag">Кейс</span><h3>Трекер и партнёрка без ручной работы</h3><p class="where"><b>Где:</b> партнёрский отдел арбитражной компании (iGaming и финансовые офферы), я — технический специалист отдела.</p></div>
-   <dl>
+   <div><span class="tag"><span class="l-ru">01 · в компании</span><span class="l-en">01 · at a company</span></span>
+    <div class="l-ru"><h3>Трекер и партнёрка без ручной работы</h3><p class="where"><b>Где:</b> партнёрский отдел арбитражной компании (iGaming и финансовые офферы), я — технический специалист отдела.</p></div>
+    <div class="l-en"><h3>Tracker and affiliate network with no manual work</h3><p class="where"><b>Where:</b> the affiliate department of a media buying company (iGaming and finance offers); I was the department's technical specialist.</p></div>
+   </div>
+   <dl class="l-ru">
     <div><dt>Как было:</dt><dd>оффер рекламодателя заводили руками дважды — в партнёрке Affise и в трекере. Постбэки терялись, конверсии приходилось сверять глазами, о закончившемся капе байер узнавал, когда трафик уже ушёл впустую.</dd></div>
     <div><dt>Что сделал:</dt><dd>связал трекер с партнёркой на автоматике. Офферы из Affise сами появляются в трекере, потерянные постбэки досылаются, дубли и метки офферов разбираются без рук. Работал так в Keitaro, AIO и в самописном трекере компании; при переезде отдела с Keitaro на AIO перенёс связку целиком. Вокруг неё — бот тестовых лидов, уведомления байерам о капах, сверка расхождений в выплатах, Google Таблицы со скриптами для BDM-менеджеров, части байеров и руководителя.</dd></div>
     <div><dt>Что это дало:</dt><dd class="gain">новый оффер запускается без двойного ввода, конверсии не пропадают, байер узнаёт о капе вовремя, расхождения в выплатах видны до расчёта с рекламодателем.</dd></div>
    </dl>
+   <dl class="l-en">
+    <div><dt>Before:</dt><dd>every advertiser offer was entered by hand twice — in the Affise affiliate platform and in the tracker. Postbacks got lost, conversions were reconciled by eye, and a media buyer learned that a cap had run out only after the traffic was already wasted.</dd></div>
+    <div><dt>What I did:</dt><dd>connected the tracker and the affiliate platform automatically. Offers from Affise appear in the tracker on their own, lost postbacks are resent, duplicates and offer tags are sorted out without manual work. I ran this setup in Keitaro, AIO and the company's in-house tracker; when the department moved from Keitaro to AIO, I moved the whole setup. Around it: a test lead bot, cap alerts for media buyers, payout discrepancy checks, Google Sheets with scripts for BDM managers, some of the media buyers and the head of the department.</dd></div>
+    <div><dt>Result:</dt><dd class="gain">a new offer goes live without double entry, conversions are not lost, media buyers learn about caps in time, and payout discrepancies show up before settling with the advertiser.</dd></div>
+   </dl>
   </div>
-  <div class="flow" role="figure" aria-label="Схема: заявка рекламодателя → оффер в Affise → оффер в трекере → трафик байера → постбэк в трекер → конверсия в Affise; сбоку — бот тестового лида, уведомления о капах, сверка выплат.">
-   <h4>Схема</h4>
-   <ol><li><span>заявка рекламодателя</span></li><li><span>оффер в Affise</span></li><li><span>оффер в трекере</span></li><li><span>трафик байера</span></li><li><span>постбэк в трекер</span></li><li><span>конверсия в Affise</span></li></ol>
-   <p class="side">сбоку — <span>бот тестового лида</span><span>уведомления о капах</span><span>сверка выплат</span></p>
+  <div class="flow" role="figure">
+   <h4><span class="l-ru">Схема</span><span class="l-en">Flow</span></h4>
+   <ol class="l-ru" aria-label="Схема: заявка рекламодателя → оффер в Affise → оффер в трекере → трафик байера → постбэк в трекер → конверсия в Affise; сбоку — бот тестового лида, уведомления о капах, сверка выплат."><li><span>заявка рекламодателя</span></li><li><span>оффер в Affise</span></li><li><span>оффер в трекере</span></li><li><span>трафик байера</span></li><li><span>постбэк в трекер</span></li><li><span>конверсия в Affise</span></li></ol>
+   <ol class="l-en"><li><span>advertiser request</span></li><li><span>offer in Affise</span></li><li><span>offer in the tracker</span></li><li><span>media buyer's traffic</span></li><li><span>postback to the tracker</span></li><li><span>conversion in Affise</span></li></ol>
+   <p class="side l-ru">сбоку — <span>бот тестового лида</span><span>уведомления о капах</span><span>сверка выплат</span></p>
+   <p class="side l-en">alongside — <span>test lead bot</span><span>cap alerts</span><span>payout checks</span></p>
+  </div>
+ </article>
+
+ <article class="ct" id="case-reports">
+  <div class="txt">
+   <div><span class="tag"><span class="l-ru">02 · в компании</span><span class="l-en">02 · at a company</span></span>
+    <div class="l-ru"><h3>Отчёты агентства без ручного сбора</h3><p class="where"><b>Где:</b> рекламное агентство, продвижение в Telegram. Совмещал с основной работой с мая 2024 по август 2026.</p></div>
+    <div class="l-en"><h3>Agency reports with no manual collection</h3><p class="where"><b>Where:</b> an advertising agency promoting clients on Telegram. Part-time alongside my main job, May 2024 – August 2026.</p></div>
+   </div>
+   <dl class="l-ru">
+    <div><dt>Как было:</dt><dd>цифры из рекламных кабинетов каждый день переносили в таблицы клиентов руками, а сводку клиенту писали отдельно. На это уходило время менеджеров, ошибки в переносе всплывали уже у клиента.</dd></div>
+    <div><dt>Что сделал:</dt><dd>каждую ночь цифры из кабинетов сами попадают в таблицу каждого клиента, а утром клиент получает короткую сводку за день. Уходя, передал автоматику преемнику с инструкцией: работает без меня.</dd></div>
+    <div><dt>Что это дало:</dt><dd class="gain">менеджеры не собирают отчёты руками, клиент каждое утро видит свои цифры, расхождения с кабинетом пропали.</dd></div>
+   </dl>
+   <dl class="l-en">
+    <div><dt>Before:</dt><dd>every day, numbers from the ad accounts were copied into client spreadsheets by hand, and the client summary was written separately. It took managers' time, and copying mistakes surfaced only on the client's side.</dd></div>
+    <div><dt>What I did:</dt><dd>every night, the numbers from the ad accounts land in each client's spreadsheet on their own, and every morning the client gets a short summary of the day. When I left, I handed the automation over to my successor with instructions: it runs without me.</dd></div>
+    <div><dt>Result:</dt><dd class="gain">managers no longer build reports by hand, clients see their numbers every morning, and mismatches with the ad accounts are gone.</dd></div>
+   </dl>
+  </div>
+  <div class="flow" role="figure">
+   <h4><span class="l-ru">Схема</span><span class="l-en">Flow</span></h4>
+   <ol class="l-ru" aria-label="Схема: рекламные кабинеты → ночная выгрузка → таблица клиента → утренняя сводка клиенту; сбоку — инструкция для преемника."><li><span>рекламные кабинеты</span></li><li><span>ночная выгрузка</span></li><li><span>таблица клиента</span></li><li><span>утренняя сводка клиенту</span></li></ol>
+   <ol class="l-en"><li><span>ad accounts</span></li><li><span>nightly export</span></li><li><span>client spreadsheet</span></li><li><span>morning summary to the client</span></li></ol>
+   <p class="side l-ru">сбоку — <span>инструкция для преемника</span></p>
+   <p class="side l-en">alongside — <span>instructions for the successor</span></p>
+  </div>
+ </article>
+
+ <article class="ct" id="case-calls">
+  <div class="txt">
+   <div><span class="tag"><span class="l-ru">03 · своя система</span><span class="l-en">03 · my own system</span></span>
+    <div class="l-ru"><h3>Секретарь созвонов</h3><p class="where"><b>Где:</b> моя система ИИ-агентов, агент «Созвоны».</p></div>
+    <div class="l-en"><h3>Call secretary</h3><p class="where"><b>Where:</b> my AI agent system, the “Calls” agent.</p></div>
+   </div>
+   <dl class="l-ru">
+    <div><dt>Как было:</dt><dd>встречи переносят и отменяют, договорённости со созвона теряются, «созвонимся на неделе» так и висит без даты.</dd></div>
+    <div><dt>Что сделал:</dt><dd>агент раз в 5 минут сверяет календари. О переносе, отмене или новой встрече сразу пишет в Telegram. В 10:00 присылает план на день, в воскресенье вечером — на неделю. Если созвон предложили, но время не назначили, напоминает, пока встреча не встанет в календарь. После созвона — расшифровка, протокол и задачи нужным людям.</dd></div>
+    <div><dt>Что это дало:</dt><dd class="gain">одно сообщение утром и по событию, после встречи — протокол и список задач. Ни одна договорённость не висит без даты.</dd></div>
+   </dl>
+   <dl class="l-en">
+    <div><dt>Before:</dt><dd>meetings get moved and cancelled, what was agreed on a call gets lost, and “let's talk this week” hangs with no date.</dd></div>
+    <div><dt>What I did:</dt><dd>every 5 minutes the agent checks the calendars. It reports a moved, cancelled or new meeting on Telegram right away. At 10:00 it sends the plan for the day, on Sunday evening — for the week. If a call was suggested but no time was set, it keeps reminding until the meeting is in the calendar. After the call: transcript, minutes and tasks for the right people.</dd></div>
+    <div><dt>Result:</dt><dd class="gain">one message in the morning and one per event; after a meeting — minutes and a task list. No agreement is left without a date.</dd></div>
+   </dl>
+  </div>
+  <div class="flow" role="figure">
+   <h4><span class="l-ru">Схема</span><span class="l-en">Flow</span></h4>
+   <ol class="l-ru" aria-label="Схема: календари → проверка каждые 5 минут → сообщение в Telegram; после созвона: запись → расшифровка → протокол → задачи людям."><li><span>календари</span></li><li><span>проверка каждые 5 минут</span></li><li><span>сообщение в Telegram</span></li></ol>
+   <ol class="l-en"><li><span>calendars</span></li><li><span>check every 5 minutes</span></li><li><span>message on Telegram</span></li></ol>
+   <p class="then l-ru">после созвона</p><p class="then l-en">after the call</p>
+   <ol class="l-ru"><li><span>запись</span></li><li><span>расшифровка</span></li><li><span>протокол</span></li><li><span>задачи людям</span></li></ol>
+   <ol class="l-en"><li><span>recording</span></li><li><span>transcript</span></li><li><span>minutes</span></li><li><span>tasks for people</span></li></ol>
+  </div>
+ </article>
+
+ <article class="ct" id="case-leads">
+  <div class="txt">
+   <div><span class="tag"><span class="l-ru">04 · своя система</span><span class="l-en">04 · my own system</span></span>
+    <div class="l-ru"><h3>Отсев входящих заявок</h3><p class="where"><b>Где:</b> моя система ИИ-агентов, агент поиска заказов.</p></div>
+    <div class="l-en"><h3>Screening incoming leads</h3><p class="where"><b>Where:</b> my AI agent system, the order search agent.</p></div>
+   </div>
+   <dl class="l-ru">
+    <div><dt>Как было:</dt><dd>заявок много, половина — спам, развод или не по профилю. Хорошие теряются среди мусора.</dd></div>
+    <div><dt>Что сделал:</dt><dd>агент каждый день читает площадки заказов, отсеивает мусор и сомнительное, а годное передаёт исполнителю вместе с готовым откликом.</dd></div>
+    <div><dt>Что это дало:</dt><dd class="gain">за один день из 15 новых заявок 9 оказались спамом одного автора и отсеялись без человека. Человек смотрит только то, на что стоит ответить. В компании то же самое работает на входящих: почта, формы, чаты.</dd></div>
+   </dl>
+   <dl class="l-en">
+    <div><dt>Before:</dt><dd>lots of leads, half of them spam, scams or off-profile. The good ones get lost in the noise.</dd></div>
+    <div><dt>What I did:</dt><dd>every day the agent reads the freelance marketplaces, filters out junk and anything dubious, and hands the good leads to the person doing the work together with a ready-made reply.</dd></div>
+    <div><dt>Result:</dt><dd class="gain">on one day, 9 of 15 new leads turned out to be spam from a single author and were filtered out with no human involved. A person looks only at what is worth answering. In a company the same works for inbound requests: email, forms, chats.</dd></div>
+   </dl>
+  </div>
+  <div class="flow" role="figure">
+   <h4><span class="l-ru">Схема</span><span class="l-en">Flow</span></h4>
+   <ol class="l-ru" aria-label="Схема: площадки заказов → отсев спама и не по профилю → годная заявка → готовый отклик → исполнителю."><li><span>площадки заказов</span></li><li><span>отсев спама и не по профилю</span></li><li><span>годная заявка</span></li><li><span>готовый отклик</span></li><li><span>исполнителю</span></li></ol>
+   <ol class="l-en"><li><span>freelance marketplaces</span></li><li><span>filter out spam and off-profile</span></li><li><span>good lead</span></li><li><span>ready-made reply</span></li><li><span>to the person doing the work</span></li></ol>
   </div>
  </article>
 </section>
@@ -240,5 +374,18 @@ document.querySelectorAll("video.loop").forEach(function(v){
  if(still||!("IntersectionObserver"in window)){v.controls=true;return}
  new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){v.play().catch(function(){v.controls=true})}else v.pause()})},{threshold:.4}).observe(v);
  v.onclick=function(){v.paused?v.play():v.pause()};});
+(function(){var C=document.getElementById("cases");if(!C)return;
+ var arts=[].slice.call(C.querySelectorAll(".ct")),tabs=[].slice.call(C.querySelectorAll(".tab")),nav=C.querySelector(".tabs");
+ function has(id){return arts.some(function(a){return a.id===id})}
+ function show(id,focusTab){arts.forEach(function(a){a.classList.toggle("on",a.id===id)});
+  tabs.forEach(function(t){var on=t.dataset.case===id;t.setAttribute("aria-current",on?"true":"false");
+   if(on&&focusTab){var l=t.offsetLeft-nav.offsetLeft-20;if(l<nav.scrollLeft||t.offsetLeft+t.offsetWidth>nav.scrollLeft+nav.clientWidth+nav.offsetLeft)nav.scrollTo({left:Math.max(0,l),behavior:still?"auto":"smooth"})}})}
+ function fromHash(){var h=location.hash.slice(1);if(!has(h))return false;show(h,true);nav.scrollIntoView({block:"start"});return true}
+ C.classList.add("js");
+ if(!fromHash())show(arts[0].id,false);
+ addEventListener("load",function(){if(has(location.hash.slice(1)))nav.scrollIntoView({block:"start"})});
+ addEventListener("hashchange",fromHash);
+ tabs.forEach(function(t){t.onclick=function(e){e.preventDefault();show(t.dataset.case,true);
+  var u=new URL(location.href);u.hash=t.dataset.case;history.replaceState(null,"",u)}});})();
 </script>
 </body></html>

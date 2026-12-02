@@ -20,8 +20,28 @@
    "name": "как устроена система"
   },
   {
-   "shot_el": "#case-tracker",
-   "name": "кейс трекер и партнёрка"
+   "shot_el": "#cases",
+   "name": "кейсы: открыт первый"
+  },
+  {
+   "click": "[data-case=case-reports]",
+   "name": "вкладка 2 отчёты"
+  },
+  {
+   "click": "[data-case=case-calls]",
+   "name": "вкладка 3 созвоны"
+  },
+  {
+   "click": "[data-case=case-leads]",
+   "name": "вкладка 4 заявки"
+  },
+  {
+   "open": "/#case-calls",
+   "name": "ссылка из письма на кейс созвонов"
+  },
+  {
+   "open": "/#case-leads",
+   "name": "ссылка на кейс заявок"
   },
   {
    "click": "#theme",
